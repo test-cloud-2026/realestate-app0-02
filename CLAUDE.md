@@ -108,3 +108,9 @@ realestate-app/
 /login       → ログインフォーム
 /register    → 会員登録フォーム
 ```
+
+## デプロイ情報
+
+- 本番URL: `https://realestate-app0-02.vercel.app`
+- ホスティング: Vercel（GitHub連携による自動デプロイ）
+- Supabaseプロジェクト名: `realestate-app`
