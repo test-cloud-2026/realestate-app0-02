@@ -8,9 +8,11 @@
 
 ## 技術スタック
 
-- フレームワーク: （セットアップ時に確定）
-- 言語: TypeScript / JavaScript
-- スタイリング: （セットアップ時に確定）
+- フレームワーク: React 18 + Vite 5
+- 言語: JavaScript (JSX)
+- 認証: Supabase Auth（メール＋パスワード）
+- ルーティング: React Router v6
+- スタイリング: 素の CSS（`src/index.css`）
 
 ## 開発コマンド
 
@@ -18,14 +20,14 @@
 # 依存関係インストール
 npm install
 
-# 開発サーバー起動
+# 開発サーバー起動（http://localhost:5173）
 npm run dev
 
-# ビルド
+# 本番ビルド
 npm run build
 
-# テスト
-npm test
+# ビルド結果をプレビュー
+npm run preview
 ```
 
 ## Git 運用ルール
@@ -71,18 +73,38 @@ git push origin main
 - `.env` ファイルなど機密情報を含むファイルは絶対にコミットしない
 - `node_modules/` はコミットしない（`.gitignore` で除外済み）
 
-## ファイル構成（予定）
+## ファイル構成
 
 ```
 realestate-app/
 ├── CLAUDE.md
-├── README.md
+├── index.html
+├── vite.config.js
 ├── package.json
-├── src/
-│   ├── components/   # UI コンポーネント
-│   ├── pages/        # ページコンポーネント
-│   ├── hooks/        # カスタムフック
-│   ├── lib/          # ユーティリティ
-│   └── types/        # TypeScript 型定義
-└── public/           # 静的ファイル
+├── .env                        ← Supabase接続情報（Gitに含めない）
+├── .gitignore
+└── src/
+    ├── main.jsx                ← エントリポイント
+    ├── App.jsx                 ← ルーティング定義
+    ├── index.css               ← グローバルスタイル
+    ├── lib/
+    │   └── supabase.js         ← Supabaseクライアント初期化
+    ├── contexts/
+    │   └── AuthContext.jsx     ← 認証状態のグローバル管理
+    ├── components/
+    │   └── ProtectedRoute.jsx  ← 認証ガード
+    └── pages/
+        ├── LoginPage.jsx       ← ログインフォーム
+        ├── RegisterPage.jsx    ← 会員登録フォーム
+        └── PropertiesPage.jsx  ← 物件一覧（要認証）
+```
+
+## 画面遷移
+
+```
+/            → /properties にリダイレクト
+/properties  → ログイン済み: 物件一覧表示
+             → 未ログイン: /login にリダイレクト
+/login       → ログインフォーム
+/register    → 会員登録フォーム
 ```
